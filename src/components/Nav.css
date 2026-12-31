@@ -1,0 +1,32 @@
+/* Figma "Portfolio navigation" (66:1340 dark / 66:1355 light) */
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--nav-height);
+  padding-inline: var(--gutter);
+}
+
+.nav__links {
+  display: flex;
+  flex-wrap: wrap; /* never overflow narrow screens, e.g. before the font loads */
+  align-items: center;
+  justify-content: center;
+  column-gap: var(--nav-gap);
+}
+
+.nav__link {
+  display: flex;
+  align-items: center;
+  min-height: 44px; /* tap target; Figma min is 36px */
+  font-family: var(--font-display);
+  font-size: var(--font-size-nav);
+  line-height: var(--leading-nav);
+  letter-spacing: var(--tracking-display);
+  color: var(--nav);
+  text-decoration: none;
+}
+
+.nav__link[aria-current="page"] {
+  color: var(--nav-active);
+}

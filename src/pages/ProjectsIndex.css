@@ -1,0 +1,40 @@
+/* Desktop: one sideways row ("Horizontal project rail") */
+.projects-index {
+  overflow-x: auto;
+  padding-top: 132px;
+  padding-bottom: 80px;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--index-gutter);
+}
+
+.projects-index__list {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  padding-inline: var(--index-gutter);
+}
+
+.projects-index__item {
+  width: min(var(--index-card-width), 100vw - 2 * var(--index-gutter));
+  scroll-snap-align: start;
+}
+
+/* Mobile: vertical stack (CLAUDE.md; no mobile frame in Figma yet) */
+@media (max-width: 767px) {
+  .projects-index {
+    overflow-x: visible;
+    padding-top: 32px;
+    padding-bottom: 64px;
+  }
+
+  .projects-index__list {
+    flex-direction: column;
+    gap: 40px;
+    width: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .projects-index__item {
+    width: auto;
+  }
+}

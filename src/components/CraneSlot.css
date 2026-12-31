@@ -1,0 +1,22 @@
+/* Figma "12_landing_pose" (37:71 dark / 37:82 light): 525 x 498 at the 1512px frame */
+.crane-slot {
+  width: calc(525 * var(--hero-u, 1px));
+  height: calc(498 * var(--hero-u, 1px));
+  flex-shrink: 0;
+}
+
+.crane-slot__pose {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* show the pose that matches the theme (same rules as tokens.css) */
+.crane-slot__pose--dark { display: none; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .crane-slot__pose--light { display: none; }
+  :root:not([data-theme="light"]) .crane-slot__pose--dark { display: block; }
+}
+:root[data-theme="dark"] .crane-slot__pose--light { display: none; }
+:root[data-theme="dark"] .crane-slot__pose--dark { display: block; }

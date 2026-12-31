@@ -1,0 +1,123 @@
+/* "Opening visual": the project's color, with the nav on top */
+.case__band {
+  height: var(--band-height);
+  background-color: light-dark(var(--project-color-light), var(--project-color-dark));
+}
+
+.case {
+  width: min(var(--content-width), 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+/* "Project introduction" */
+.case__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 49px 0 62px;
+}
+
+.case__back,
+.case__link {
+  font-size: var(--font-size-caption);
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.case__back { text-decoration: none; }
+
+.case__link {
+  text-decoration: underline;
+  text-underline-position: from-font;
+}
+
+.case__heading {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.case__title {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-title);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.case__summary {
+  font-size: var(--font-size-body);
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.case__description {
+  max-width: 840px;
+  font-size: var(--font-size-body);
+  line-height: 1.5;
+}
+
+/* "Product images and platform walkthroughs" */
+.case__features {
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+.case__feature {
+  display: flex;
+  flex-direction: column;
+  gap: 23px;
+}
+
+.case__feature-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  line-height: 1.5;
+}
+
+.case__feature-title {
+  font-size: var(--font-size-feature-title);
+  font-weight: 600;
+}
+
+.case__feature-body {
+  max-width: 850px;
+  font-size: var(--font-size-feature-body);
+  color: var(--text-muted);
+}
+
+/* "Outcome and next project" */
+.case__pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 72px;
+  padding: 20px 0 66px;
+  border-top: 1px solid var(--line);
+  line-height: 1.5;
+}
+
+.case__pager-link {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.case__pager-link--next {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.case__pager-label {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-meta);
+  color: var(--text-muted);
+}
+
+.case__pager-title {
+  font-size: var(--font-size-pager);
+}

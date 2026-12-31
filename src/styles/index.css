@@ -1,0 +1,29 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@theme inline {
+  --color-surface: var(--bg);
+  --color-ink: var(--text);
+  --color-muted: var(--text-muted);
+  --color-line: var(--line);
+  --color-nav: var(--nav);
+  --color-nav-active: var(--nav-active);
+}
+
+@layer base {
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  /* page <main> receives focus after client-side navigation */
+  main:focus {
+    outline: none;
+  }
+}

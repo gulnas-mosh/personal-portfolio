@@ -1,0 +1,39 @@
+.project-card {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.project-card__caption {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  line-height: 1.4;
+}
+
+.project-card__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 13px;
+}
+
+.project-card__title {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-card-title);
+  font-weight: 400;
+  color: var(--text);
+}
+
+.project-card__season {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-meta);
+  color: var(--text-muted);
+}
+
+.project-card__summary {
+  font-size: var(--font-size-card-summary);
+  color: var(--text-muted);
+}

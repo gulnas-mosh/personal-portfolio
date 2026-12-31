@@ -1,0 +1,77 @@
+/*
+ * Hero — Figma "01 · Soft Editorial" (Dark 7:2 / Light 7:7), a 1512 x 982 frame.
+ * Every number below is a Figma pixel at that frame; --hero-u scales them down
+ * on narrower screens and caps at 1px so the layout never grows past the design.
+ */
+.home {
+  --hero-u: min(1px, calc(100vw / 1512));
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  background-color: var(--bg-hero);
+}
+
+.home__main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding-left: calc(66 * var(--hero-u));
+  /* keeps the crane at its Figma position (top 221px) under the 72px nav */
+  padding-bottom: calc(114 * var(--hero-u));
+}
+
+.home__lockup {
+  position: relative;
+}
+
+.home__name {
+  position: absolute;
+  left: calc(471 * var(--hero-u)); /* 537 - 66 */
+  top: calc(198 * var(--hero-u));  /* 419 - 221 */
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--text-hero);
+}
+
+.home__first,
+.home__last {
+  display: block;
+}
+
+.home__first {
+  font-size: calc(138 * var(--hero-u));
+  font-style: italic;
+  letter-spacing: var(--tracking-display);
+}
+
+.home__last {
+  /* Figma: "Moshkovich" starts 113px below "Gulnas" */
+  margin-top: calc(-25 * var(--hero-u));
+  font-size: calc(156 * var(--hero-u));
+  letter-spacing: var(--tracking-display-tight);
+}
+
+/* No mobile frame in Figma yet: stack the crane above the name, centred. */
+@media (max-width: 767px) {
+  .home {
+    --hero-u: calc(100vw / 720);
+  }
+
+  .home__main {
+    justify-content: center;
+    padding: 0 0 calc(140 * var(--hero-u));
+  }
+
+  .home__lockup {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .home__name {
+    position: static;
+    text-align: center;
+  }
+}
