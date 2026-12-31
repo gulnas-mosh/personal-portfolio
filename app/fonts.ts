@@ -1,7 +1,8 @@
 import localFont from "next/font/local";
 
 // Self-hosted, Latin subset. Licenses: app/fonts/OFL-*.txt (SIL Open Font License 1.1).
-// Optima is a system font and is not loaded here (see ART_DIRECTION.md, Type).
+// Body text is Optima, a system font on Apple devices (not loaded here). Devices without
+// Optima (Windows, Android) fall back to Marcellus, which is only downloaded there.
 
 /** Headings, titles, the name. */
 export const instrumentSerif = localFont({
@@ -20,4 +21,18 @@ export const jetBrainsMono = localFont({
   variable: "--font-jetbrains-mono",
   display: "swap",
   preload: false,
+});
+
+/**
+ * Stand-in for Optima where it is not installed. Used only through the body font
+ * stack (Optima first), so Apple devices never download it. Regular weight only.
+ */
+export const marcellus = localFont({
+  src: "./fonts/Marcellus-Regular.woff2",
+  weight: "400",
+  variable: "--font-marcellus",
+  display: "swap",
+  preload: false,
+  // no metric-matched fallback: it would stand in for Optima, not for Marcellus
+  adjustFontFallback: false,
 });

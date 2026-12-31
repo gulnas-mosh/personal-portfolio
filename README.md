@@ -15,4 +15,4 @@ npm run typecheck  # generate Next route types, then tsc
 
 Design direction: `ART_DIRECTION.md`.
 
-Fonts: Instrument Serif and JetBrains Mono, self-hosted under the SIL Open Font License (`app/fonts/`).
+Fonts: Instrument Serif, JetBrains Mono and Marcellus, self-hosted under the SIL Open Font License (`app/fonts/`). Body text uses Optima where it is installed (Apple devices) and Marcellus elsewhere.
