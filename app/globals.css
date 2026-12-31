@@ -1,7 +1,66 @@
 @import "tailwindcss";
+@import "../styles/tokens.css";
 
-/* Body font: Optima where installed (Apple), Marcellus elsewhere.
-   Phase 1 moves this into styles/tokens.css as --font-body. */
-body {
-  font-family: Optima, "Optima Nova", var(--font-marcellus), serif;
+/*
+  Tailwind names for the tokens in styles/tokens.css. Tailwind's default colors and fonts
+  are switched off, so only token names exist (bg-bg, bg-page, text-ink, text-body,
+  text-muted, text-faint, border-line, font-serif, font-body, font-mono, px-pad, gap-gutter).
+*/
+@theme inline {
+  --color-*: initial;
+  --color-bg: var(--bg);
+  --color-page: var(--bg-page);
+  --color-paper: var(--paper);
+  --color-paper-shade: var(--paper-shade);
+  --color-ink: var(--ink);
+  --color-body: var(--ink-body);
+  --color-muted: var(--ink-muted);
+  --color-faint: var(--ink-faint);
+  --color-bright: var(--ink-bright);
+  --color-line: var(--line);
+  --color-transparent: transparent;
+
+  --spacing-pad: var(--page-pad);
+  --spacing-gutter: var(--grid-gap);
+  --spacing-nav-clear: var(--nav-clear);
+}
+
+/* Same names as the tokens: registered for Tailwind only ("reference"), so Tailwind
+   does not write them back out as self-referencing variables. */
+@theme inline reference {
+  --font-*: initial;
+  --font-serif: var(--font-serif);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+
+  --text-nav: var(--text-nav);
+  --text-nav--line-height: 1;
+  --text-label: var(--text-label);
+  --text-label--line-height: 1.4;
+  --text-label--letter-spacing: var(--tracking-label);
+
+  --ease-ui: var(--ease-ui);
+}
+
+@layer base {
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* visible on dark backgrounds */
+  :focus-visible {
+    outline: 2px solid var(--paper);
+    outline-offset: 4px;
+  }
+}
+
+/* 12 columns, 24px gutters, page padding at the sides */
+@utility page-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+  padding-inline: var(--page-pad);
 }
