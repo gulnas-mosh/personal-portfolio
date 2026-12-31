@@ -53,3 +53,6 @@ __pycache__/
 *.md
 !/README.md
 .claude/
+
+# Blender autosave backups (sources are tracked in blender/)
+*.blend1
