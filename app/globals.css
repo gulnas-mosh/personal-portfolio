@@ -23,6 +23,8 @@
   --spacing-pad: var(--page-pad);
   --spacing-gutter: var(--grid-gap);
   --spacing-nav-clear: var(--nav-clear);
+  --spacing-nav-top: var(--nav-top);
+  --spacing-nav-gap: var(--nav-gap);
 }
 
 /* Same names as the tokens: registered for Tailwind only ("reference"), so Tailwind
