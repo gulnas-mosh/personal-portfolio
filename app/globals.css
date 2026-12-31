@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+/* Body font: Optima where installed (Apple), Marcellus elsewhere.
+   Phase 1 moves this into styles/tokens.css as --font-body. */
+body {
+  font-family: Optima, "Optima Nova", var(--font-marcellus), serif;
+}
