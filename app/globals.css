@@ -18,6 +18,7 @@
   --color-faint: var(--ink-faint);
   --color-bright: var(--ink-bright);
   --color-line: var(--line);
+  --color-nav-bar: var(--nav-bar);
   --color-transparent: transparent;
 
   --spacing-pad: var(--page-pad);

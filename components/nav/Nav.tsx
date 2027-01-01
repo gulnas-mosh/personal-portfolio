@@ -25,15 +25,19 @@ function toneFor(pathname: string): Tone {
 }
 
 /**
- * Floating, centered nav: home / about / projects / contact, then the sun button.
- * It sits over the page (never a blocked-off header); pages clear it with `pt-nav-clear`.
+ * Centered nav: home / about / projects / contact, then the sun button, on a faint see-through
+ * bar across the top (Gulnas, 2026-12-31). It sits over the page; pages clear it with
+ * `pt-nav-clear`. Over a case-study cover (bright tone) there is no bar.
  */
 export function Nav({ tone }: { tone?: Tone }) {
   const pathname = usePathname();
-  const activeColor = (tone ?? toneFor(pathname)) === "bright" ? "text-bright" : "text-paper";
+  const bright = (tone ?? toneFor(pathname)) === "bright";
+  const activeColor = bright ? "text-bright" : "text-paper";
 
   return (
-    <header className="absolute inset-x-0 top-0 z-50 flex justify-center px-pad pt-nav-top">
+    <header
+      className={`absolute inset-x-0 top-0 z-50 flex justify-center px-pad py-nav-top ${bright ? "" : "bg-nav-bar"}`}
+    >
       <nav aria-label="Primary">
         <ul className="flex items-center gap-nav-gap font-body text-nav">
           {links.map((link) => {
