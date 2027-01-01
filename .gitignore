@@ -56,3 +56,14 @@ __pycache__/
 
 # Blender autosave backups (sources are tracked in blender/)
 *.blend1
+
+# macOS folder metadata
+.DS_Store
+
+# Blender folder: only the current source (.blend) and the baked animation data are tracked.
+# Old versions, renders, videos and Figma exports stay on disk.
+blender/**/*_before_*.blend
+blender/**/*.mp4
+blender/**/render_job.*
+blender/**/figma_assets/
+blender/**/reference_renders/
