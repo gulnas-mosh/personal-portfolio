@@ -1,23 +1,26 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CRANE_SPAWN_EVENT } from "./GrainCraneTrail";
+import { FLOCK_EVENT } from "./GrainCraneTrail";
 
-const GOAL = 1000;
-
-/** "0 / 1000 cranes": counts the cranes the cursor trail has made on this visit, up to 1000. */
+/** "12 cranes / best 40": the flock's size right now and the biggest it got on this visit. */
 export function CraneCount({ className = "" }: { className?: string }) {
-  const [count, setCount] = useState(0);
+  const [size, setSize] = useState(0);
+  const [best, setBest] = useState(0);
 
   useEffect(() => {
-    const onSpawn = () => setCount((n) => Math.min(GOAL, n + 1));
-    window.addEventListener(CRANE_SPAWN_EVENT, onSpawn);
-    return () => window.removeEventListener(CRANE_SPAWN_EVENT, onSpawn);
+    const onFlock = (e: Event) => {
+      const n = (e as CustomEvent<number>).detail;
+      setSize(n);
+      setBest((b) => Math.max(b, n));
+    };
+    window.addEventListener(FLOCK_EVENT, onFlock);
+    return () => window.removeEventListener(FLOCK_EVENT, onFlock);
   }, []);
 
   return (
     <p className={className}>
-      {count} / {GOAL} cranes
+      {size} {size === 1 ? "crane" : "cranes"} / best {best}
     </p>
   );
 }
