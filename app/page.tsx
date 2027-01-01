@@ -1,10 +1,12 @@
 import Image from "next/image";
+import GrainCraneTrail from "@/components/background/GrainCraneTrail";
 import crane from "@/public/crane.png";
 
 // Landing: flat --bg, the crane beside her name, centered both ways. Nothing else.
 export default function Home() {
   return (
     <main className="relative bg-bg">
+      <GrainCraneTrail />
       <section className="relative flex min-h-svh items-center justify-center px-pad pt-nav-top">
         <div className="flex flex-col items-start sm:flex-row sm:items-end">
           <Image
