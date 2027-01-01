@@ -68,7 +68,12 @@
   --label-row-gap: 20px;    /* label text to its hairline */
   --label-row-after: 40px;  /* hairline to the content below */
 
-  /* Projects index cards */
+  /* Projects index: one screen tall, cards side by side (Gulnas, 2026-12-31) */
+  --index-top: 12px;                  /* nav to the label row */
+  --index-label-after: 16px;          /* label row hairline to the strip (+8px inside it = 24px to the cards) */
+  --card-peek: 96px;                  /* how much of the next card shows at the right */
+  --card-w: calc(100vw - 2 * var(--page-pad) - var(--card-peek));
+  --cover-max-h: none;                /* the cover fills the height left over */
   --card-gap: 72px;
   --cover-ratio: 1328 / 560;          /* 560px tall at 1440 */
   --text-card-title: 48px;
@@ -98,6 +103,8 @@
     --hero-inset-x: var(--page-pad);
     --corner-top: var(--nav-clear);   /* the nav fills the top row, so the labels go under it */
     --card-gap: 56px;
+    --card-peek: 40px;
+    --cover-max-h: calc(var(--card-w) * 1.1);  /* don't let phone covers get taller than this */
     --cover-ratio: 4 / 3;
     --text-card-title: 36px;
     --text-cover-title: 17vw;

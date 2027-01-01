@@ -3,7 +3,8 @@ import Link from "next/link";
 import type { ProjectCard as Card } from "@/content/projects";
 
 /**
- * One card on the projects index: a cover on coarse pixel-dither grain with the project's
+ * One card on the projects index (it fills the strip's height; the cover takes what the caption
+ * leaves): a cover on coarse pixel-dither grain with the project's
  * screens overlapping and bleeding off the edges, then the serif title, mono season and a
  * one-line summary. A project without screens gets the placeholder cover (its name on the
  * grain) and is not a link until it exists.
@@ -12,7 +13,7 @@ export function ProjectCard({ card, mirror = false }: { card: Card; mirror?: boo
   const [a, b] = card.screens;
 
   const cover = (
-    <div className="relative aspect-cover overflow-hidden bg-page">
+    <div className="relative max-h-cover-max-h min-h-0 flex-1 overflow-hidden bg-page">
       <Image
         src="/grain/cover.png"
         alt=""
@@ -53,21 +54,21 @@ export function ProjectCard({ card, mirror = false }: { card: Card; mirror?: boo
 
   const caption = (
     <>
-      <div className="mt-5 flex items-baseline justify-between gap-6">
+      <div className="mt-5 flex shrink-0 items-baseline justify-between gap-6">
         <h2 className="font-serif text-card-title font-normal text-ink">{card.title}</h2>
         <p className="shrink-0 font-mono text-label text-muted">{card.season}</p>
       </div>
-      <p className="mt-2.5 max-w-[60ch] text-copy text-muted">{card.summary}</p>
+      <p className="mt-2.5 line-clamp-2 min-h-[2lh] max-w-[60ch] shrink-0 text-copy text-muted">{card.summary}</p>
     </>
   );
 
   return card.href ? (
-    <Link href={card.href} className="group block">
+    <Link href={card.href} className="group flex h-full flex-col">
       {cover}
       {caption}
     </Link>
   ) : (
-    <div>
+    <div className="flex h-full flex-col">
       {cover}
       {caption}
     </div>

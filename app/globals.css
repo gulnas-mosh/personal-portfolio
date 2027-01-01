@@ -38,6 +38,10 @@
   --spacing-label-row-gap: var(--label-row-gap);
   --spacing-label-row-after: var(--label-row-after);
   --spacing-card-gap: var(--card-gap);
+  --spacing-index-top: var(--index-top);
+  --spacing-index-label-after: var(--index-label-after);
+  --spacing-card-w: var(--card-w);
+  --spacing-cover-max-h: var(--cover-max-h);
   --spacing-cover-title-x: var(--cover-title-x);
   --spacing-cover-title-y: var(--cover-title-y);
   --spacing-shot-lift: var(--shot-lift);
@@ -96,4 +100,10 @@
   grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
   column-gap: var(--grid-gap);
   padding-inline: var(--page-pad);
+}
+
+/* Horizontal project strip: scrollable, without a visible scrollbar. */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
 }
