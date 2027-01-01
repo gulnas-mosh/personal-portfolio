@@ -1,5 +1,5 @@
 // The projects index, in order. Finished projects come from their own content file;
-// unfinished ones are placeholders until Gulnas adds them (no link, placeholder cover).
+// unfinished ones share one "Coming soon" card (no link, placeholder cover).
 import { ohani, type Screen } from "./ohani";
 
 export type ProjectCard = {
@@ -23,18 +23,11 @@ export const projects: ProjectCard[] = [
     screens: ohani.cover.screens,
   },
   {
-    slug: "project-two",
-    title: "Project two",
-    season: "[placeholder: season]",
-    summary: "[placeholder: one line about what it is]",
-    href: null,
-    screens: [],
-  },
-  {
-    slug: "project-three",
-    title: "Project three",
-    season: "[placeholder: season]",
-    summary: "[placeholder: one line about what it is]",
+    // Stands in for the projects still being finished (Gulnas, 2027-01-01).
+    slug: "coming-soon",
+    title: "Coming soon",
+    season: "",
+    summary: "",
     href: null,
     screens: [],
   },

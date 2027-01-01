@@ -54,8 +54,10 @@ export function ProjectCard({ card, mirror = false }: { card: Card; mirror?: boo
 
   const caption = (
     <>
-      <div className="mt-5 flex shrink-0 items-baseline justify-between gap-6">
-        <h2 className="font-serif text-card-title font-normal text-ink">
+      {/* fixed height, one title line: the wordmark, a title, or no visible title (a card without
+          screens shows its name on the cover) all leave every cover in the row the same height */}
+      <div className="mt-5 flex h-(--text-card-title) shrink-0 items-baseline justify-between gap-6">
+        <h2 className={a ? "font-serif text-card-title font-normal text-ink" : "sr-only"}>
           {card.logo ? (
             <>
               <span className="sr-only">{card.title}</span>
@@ -73,7 +75,7 @@ export function ProjectCard({ card, mirror = false }: { card: Card; mirror?: boo
             card.title
           )}
         </h2>
-        <p className="shrink-0 font-body text-label text-muted">{card.season}</p>
+        {card.season ? <p className="shrink-0 font-body text-label text-muted">{card.season}</p> : null}
       </div>
       <p className="mt-2.5 line-clamp-2 min-h-[2lh] max-w-[60ch] shrink-0 text-copy text-muted">{card.summary}</p>
     </>
