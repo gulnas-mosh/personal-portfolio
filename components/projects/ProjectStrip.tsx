@@ -18,32 +18,45 @@ export function ProjectStrip({ children }: { children: ReactNode }) {
     if (!el) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     let target = el.scrollLeft;
+    let pos = target;     // the glide's own position: scrollLeft is rounded to whole pixels
+    let written = target; // what the glide last put in scrollLeft, read back
     let raf = 0;
 
+    const stop = () => {
+      cancelAnimationFrame(raf);
+      raf = 0;
+    };
+
     const glide = () => {
-      const d = target - el.scrollLeft;
-      if (Math.abs(d) < 0.5) { el.scrollLeft = target; raf = 0; return; }
-      el.scrollLeft += d * EASE;
-      raf = requestAnimationFrame(glide);
+      // Something else scrolled the strip (trackpad swipe, touch, keyboard): let it win.
+      if (Math.abs(el.scrollLeft - written) > 2) { target = pos = el.scrollLeft; raf = 0; return; }
+      pos += (target - pos) * EASE;
+      if (Math.abs(target - pos) < 0.5) pos = target;
+      el.scrollLeft = pos;
+      written = el.scrollLeft;
+      raf = pos === target ? 0 : requestAnimationFrame(glide);
     };
 
     const onWheel = (e: WheelEvent) => {
-      if (Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return; // already sideways (trackpad): native
+      if (Math.abs(e.deltaX) >= Math.abs(e.deltaY)) { stop(); return; } // sideways already (trackpad): native
       const max = el.scrollWidth - el.clientWidth;
       const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? el.clientWidth : 1; // lines, pages
-      const from = raf ? target : el.scrollLeft;
-      const next = Math.max(0, Math.min(max, from + e.deltaY * unit));
-      if (next === from) return; // at an end: let the page have the wheel
+      if (!raf) target = pos = written = el.scrollLeft;
+      const next = Math.max(0, Math.min(max, target + e.deltaY * unit));
+      if (next === target) return; // at an end: let the page have the wheel
       e.preventDefault();
       target = next;
-      if (reduce.matches) { el.scrollLeft = target; return; }
+      if (reduce.matches) { el.scrollLeft = target; stop(); return; }
       if (!raf) raf = requestAnimationFrame(glide);
     };
 
+    const onGrab = () => stop(); // touch or a click on the strip ends any glide
+    el.addEventListener("pointerdown", onGrab);
     el.addEventListener("wheel", onWheel, { passive: false });
     return () => {
       el.removeEventListener("wheel", onWheel);
-      cancelAnimationFrame(raf);
+      el.removeEventListener("pointerdown", onGrab);
+      stop();
     };
   }, []);
 
