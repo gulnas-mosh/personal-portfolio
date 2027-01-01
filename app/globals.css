@@ -34,6 +34,17 @@
   --spacing-corner-top: var(--corner-top);
   --spacing-corner-bottom: var(--corner-bottom);
 
+  --spacing-section-top: var(--section-top);
+  --spacing-label-row-gap: var(--label-row-gap);
+  --spacing-label-row-after: var(--label-row-after);
+  --spacing-card-gap: var(--card-gap);
+  --spacing-cover-title-x: var(--cover-title-x);
+  --spacing-cover-title-y: var(--cover-title-y);
+  --spacing-shot-lift: var(--shot-lift);
+
+  --shadow-shot: var(--shot-shadow);
+  --aspect-cover: var(--cover-ratio);
+
   --text-hero: var(--hero-name);
   --text-hero--line-height: var(--hero-name-leading);
   --text-hero--letter-spacing: var(--hero-name-tracking);
@@ -52,6 +63,14 @@
   --text-label: var(--text-label);
   --text-label--line-height: 1.4;
   --text-label--letter-spacing: var(--tracking-label);
+
+  --text-copy: var(--text-copy);
+  --text-copy--line-height: var(--leading-copy);
+  --text-card-title: var(--text-card-title);
+  --text-card-title--line-height: 1;
+  --text-cover-title: var(--text-cover-title);
+  --text-cover-title--line-height: 1;
+  --text-cover-title--letter-spacing: -0.02em;
 
   --ease-ui: var(--ease-ui);
 }

@@ -59,6 +59,28 @@
   --corner-top: var(--nav-top);
   --corner-bottom: 40px;
 
+  /* Body copy */
+  --text-copy: 16px;
+  --leading-copy: 1.55;
+
+  /* Section rhythm (canvas at 1440) */
+  --section-top: 48px;      /* from under the nav to the first label row */
+  --label-row-gap: 20px;    /* label text to its hairline */
+  --label-row-after: 40px;  /* hairline to the content below */
+
+  /* Projects index cards */
+  --card-gap: 72px;
+  --cover-ratio: 1328 / 560;          /* 560px tall at 1440 */
+  --text-card-title: 48px;
+  --text-cover-title: min(150px, 10.4vw);   /* placeholder covers: the name on the grain */
+  --cover-title-x: 40px;
+  --cover-title-y: 28px;
+  --shot-shadow: 0 0 0 1px rgb(255 255 255 / 0.14), 0 30px 70px rgb(0 0 0 / 0.5);
+  --shot-lift: 10px;                  /* screens rise on hover */
+  /* two overlapping screens bleeding off the cover (fractions of the cover) */
+  --shot-a-width: 48.2%;  --shot-a-right: -5.3%;  --shot-a-top: 10%;
+  --shot-b-width: 45.2%;  --shot-b-right: 19.6%;  --shot-b-bottom: -21.4%;
+
   /* Motion */
   --ease-ui: cubic-bezier(0.2, 0.7, 0.2, 1);
 
@@ -75,5 +97,13 @@
     --hero-name: 21vw;
     --hero-inset-x: var(--page-pad);
     --corner-top: var(--nav-clear);   /* the nav fills the top row, so the labels go under it */
+    --card-gap: 56px;
+    --cover-ratio: 4 / 3;
+    --text-card-title: 36px;
+    --text-cover-title: 17vw;
+    --cover-title-x: 16px;
+    --cover-title-y: 12px;
+    --shot-a-width: 74%;  --shot-a-right: -10%;  --shot-a-top: 9%;
+    --shot-b-width: 70%;  --shot-b-right: 26%;   --shot-b-bottom: -14%;
   }
 }
