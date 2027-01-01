@@ -1,12 +1,12 @@
-// Placeholder until Phase 2 (Landing). Only here to check the fonts load.
+// Placeholder until phase 2 (Landing).
 export default function Home() {
   return (
-    <main className="p-14">
-      <h1 className="font-(family-name:--font-instrument-serif) text-7xl">
+    <main className="min-h-svh bg-bg px-pad pt-nav-clear">
+      <h1 className="mt-12 font-serif text-7xl text-paper">
         <em>Gulnas</em> Moshkovich
       </h1>
-      <p className="mt-6 font-(family-name:--font-jetbrains-mono) text-[13px]">redesign / phase 0</p>
-      <p className="mt-4 text-[17px]">Body text: Optima on Apple devices, Marcellus elsewhere.</p>
+      <p className="mt-6 font-mono text-label text-muted">redesign / phase 1</p>
+      <p className="mt-4 text-body">Body text: Optima on Apple devices, Marcellus elsewhere.</p>
     </main>
   );
 }
