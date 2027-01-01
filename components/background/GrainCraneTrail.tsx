@@ -6,8 +6,8 @@ import { useEffect, useRef } from "react";
  * Landing-page flock of tiny origami cranes made of pixel grains, after a hanging senbazuru:
  * cranes strung on loose, swaying strings at different depths and angles.
  * Nothing shows until the pointer moves. Moving spawns cranes (they form out of scattered
- * grains) that join the flock: the strings trail behind the cursor while it moves and hang
- * beneath it, like a mobile, when it slows. When the pointer rests, birds peel off one by one
+ * grains) that join the flock: the strings trail behind the cursor while it moves and, as it
+ * slows, hang down with the group centered on the cursor. When the pointer rests, birds peel off one by one
  * and dissolve back into grains, so the screen empties again.
  * Shapes come from public/crane-grain-masks.json (rasterized from the Blender crane).
  */
@@ -213,7 +213,7 @@ export default function GrainCraneTrail({ className = "" }: { className?: string
       if (!looping) return;
       frameNo++;
       const now = performance.now();
-      motion *= 0.97;
+      motion *= 0.96; // settles in about half a second
 
       // Resting pointer: birds leave one at a time, the whole flock within PEEL_MS.
       const flockNow = birds.filter((b) => b.leftAt < 0);
@@ -232,8 +232,10 @@ export default function GrainCraneTrail({ className = "" }: { className?: string
       const tl = Math.hypot(tx0, ty0) || 1; tx0 /= tl; ty0 /= tl;
       const ax0 = -ty0, ay0 = tx0; // across the strings
 
-      // Each bird sits on its string below the birds that joined it earlier, and eases there.
+      // Each bird sits on its string below the birds that joined it earlier.
       const along = strings.map((s) => s.start);
+      const slots: { b: Bird; x: number; y: number }[] = [];
+      let sx = 0, sy = 0;
       for (const b of birds) {
         if (b.leftAt >= 0) { b.vx *= 0.985; b.vy = b.vy * 0.985 - 0.02; continue; }
         const st = strings[b.str];
@@ -242,10 +244,17 @@ export default function GrainCraneTrail({ className = "" }: { className?: string
         const sway = Math.sin(a * 0.018 + frameNo * 0.02 + st.phase) * st.amp;
         const across = st.across * fan + sway + b.jx;
         const back = LEAD + a;
-        const tx = curX + tx0 * back + ax0 * across;
-        const ty = curY + ty0 * back + ay0 * across;
-        b.vx = (b.vx + (tx - b.x) * b.pull) * 0.88;
-        b.vy = (b.vy + (ty - b.y) * b.pull) * 0.88;
+        const x = curX + tx0 * back + ax0 * across, y = curY + ty0 * back + ay0 * across;
+        slots.push({ b, x, y }); sx += x; sy += y;
+      }
+      // While moving the group trails behind the cursor; as it slows, the whole group slides so
+      // its middle sits on the cursor (rest on the G and the flock gathers on the G, behind it).
+      const rest = 1 - motion;
+      const shiftX = slots.length ? (curX - sx / slots.length) * rest : 0;
+      const shiftY = slots.length ? (curY - sy / slots.length) * rest : 0;
+      for (const { b, x, y } of slots) {
+        b.vx = (b.vx + (x + shiftX - b.x) * b.pull) * 0.88;
+        b.vy = (b.vy + (y + shiftY - b.y) * b.pull) * 0.88;
       }
       for (let i = 0; i < birds.length; i++) {
         const a = birds[i];
@@ -329,7 +338,7 @@ export default function GrainCraneTrail({ className = "" }: { className?: string
       if (m > 2 && m < 400) { // smooth the heading so the strings swing, not snap
         dirX += (mx / m - dirX) * 0.15; dirY += (my / m - dirY) * 0.15;
         const d = Math.hypot(dirX, dirY) || 1; dirX /= d; dirY /= d;
-        motion = Math.min(1, motion + m / 60);
+        motion = Math.max(motion, Math.min(1, (m - 4) / 20)); // a hand resting on the mouse (<4px) is not moving
       }
       curX = x; curY = y;
       lastMove = performance.now(); peelEvery = 0;
