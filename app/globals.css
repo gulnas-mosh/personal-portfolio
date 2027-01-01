@@ -28,6 +28,10 @@
   --spacing-hero-crane: var(--hero-crane);
   --spacing-hero-pull: var(--hero-name-pull);
   --spacing-hero-lift: var(--hero-name-lift);
+  --spacing-hero-x: var(--hero-inset-x);
+  --spacing-hero-bottom: var(--hero-inset-bottom);
+  --spacing-corner-top: var(--corner-top);
+  --spacing-corner-bottom: var(--corner-bottom);
 
   --text-hero: var(--hero-name);
   --text-hero--line-height: var(--hero-name-leading);

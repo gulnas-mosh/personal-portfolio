@@ -21,6 +21,9 @@ const LIFE = 200;               // frames at 60fps (~3.3s)
 const MAX_ALIVE = 56;
 const SPAWN_EVERY_PX = 26;
 
+/** Fired on window each time a crane spawns (the landing page's crane counter listens). */
+export const CRANE_SPAWN_EVENT = "crane-trail:spawn";
+
 function prepShape(s: MaskShape): Cell[] {
   const w2 = s.w + 2, h2 = s.h + 2;
   const present = new Float32Array(w2 * h2);
@@ -92,6 +95,7 @@ export default function GrainCraneTrail({ className = "" }: { className?: string
         t: 0,
       });
       if (cranes.length > MAX_ALIVE) cranes.shift();
+      window.dispatchEvent(new Event(CRANE_SPAWN_EVENT));
     };
 
     const frame = () => {

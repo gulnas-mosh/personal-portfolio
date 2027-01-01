@@ -49,6 +49,12 @@
   --hero-name-tracking: -0.02em;
   --hero-name-pull: 0.053em;   /* name tucks 8px toward the crane at 152px */
   --hero-name-lift: 0.04em;    /* name sits 6px above the crane's bottom edge at 152px */
+  --hero-inset-x: min(96px, 6.67vw);   /* hero group anchored lower left: 96px in at 1440 */
+  --hero-inset-bottom: 16.67svh;       /* ...and 150px above the bottom of a 900px window */
+
+  /* Landing corner labels (mono): top row level with the nav, bottom row 40px up */
+  --corner-top: var(--nav-top);
+  --corner-bottom: 40px;
 
   /* Motion */
   --ease-ui: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -64,5 +70,7 @@
   :root {
     --hero-crane: 62vw;
     --hero-name: 21vw;
+    --hero-inset-x: var(--page-pad);
+    --corner-top: var(--nav-clear);   /* the nav fills the top row, so the labels go under it */
   }
 }
