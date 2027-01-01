@@ -10,6 +10,8 @@ const GLIDE_MS = 190;
  * Horizontal row of project cards, scrolled freely (no snapping). Trackpads and touch scroll it
  * natively; a plain mouse wheel scrolls it sideways, eased so it glides to a stop instead of
  * jumping. Tab moves card to card as usual.
+ * overscroll-x-none: no rubber-band at either end, so a swipe past the first project does not
+ * stretch the row (on a Mac that reads as "going back a page").
  * pt-2 leaves room for the focus ring, which the scroll container would otherwise clip.
  */
 export function ProjectStrip({ children }: { children: ReactNode }) {
@@ -68,7 +70,7 @@ export function ProjectStrip({ children }: { children: ReactNode }) {
   return (
     <ul
       ref={ref}
-      className="no-scrollbar flex min-h-0 flex-1 gap-gutter overflow-x-auto overscroll-x-contain px-pad pt-2"
+      className="no-scrollbar flex min-h-0 flex-1 gap-gutter overflow-x-auto overscroll-x-none px-pad pt-2"
     >
       {children}
     </ul>
