@@ -2,7 +2,9 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 
-const EASE = 0.12; // share of the remaining distance covered each frame: lower is floatier
+// How long the glide takes to close most of the distance: about 63% every GLIDE_MS, the same on
+// 60Hz and 120Hz screens. Higher is floatier.
+const GLIDE_MS = 190;
 
 /**
  * Horizontal row of project cards, scrolled freely (no snapping). Trackpads and touch scroll it
@@ -21,16 +23,19 @@ export function ProjectStrip({ children }: { children: ReactNode }) {
     let pos = target;     // the glide's own position: scrollLeft is rounded to whole pixels
     let written = target; // what the glide last put in scrollLeft, read back
     let raf = 0;
+    let last = 0;         // time of the previous glide frame
 
     const stop = () => {
       cancelAnimationFrame(raf);
       raf = 0;
     };
 
-    const glide = () => {
+    const glide = (now: number) => {
       // Something else scrolled the strip (trackpad swipe, touch, keyboard): let it win.
       if (Math.abs(el.scrollLeft - written) > 2) { target = pos = el.scrollLeft; raf = 0; return; }
-      pos += (target - pos) * EASE;
+      const dt = Math.min(50, last ? now - last : 16); // ms; capped so a stalled tab doesn't jump
+      last = now;
+      pos += (target - pos) * (1 - Math.exp(-dt / GLIDE_MS));
       if (Math.abs(target - pos) < 0.5) pos = target;
       el.scrollLeft = pos;
       written = el.scrollLeft;
@@ -47,7 +52,7 @@ export function ProjectStrip({ children }: { children: ReactNode }) {
       e.preventDefault();
       target = next;
       if (reduce.matches) { el.scrollLeft = target; stop(); return; }
-      if (!raf) raf = requestAnimationFrame(glide);
+      if (!raf) { last = 0; raf = requestAnimationFrame(glide); }
     };
 
     const onGrab = () => stop(); // touch or a click on the strip ends any glide
