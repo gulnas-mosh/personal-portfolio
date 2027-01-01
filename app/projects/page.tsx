@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Projects · Gulnas Moshkovich" };
 
 const count = String(projects.length).padStart(2, "0");
 
-// Projects index: exactly one screen tall, projects side by side in a snapping horizontal strip.
+// Projects index: exactly one screen tall, projects side by side in a freely scrolling horizontal strip.
 // Each card fills the strip's height, so a whole project is always in view.
 export default function Projects() {
   return (
@@ -21,7 +21,7 @@ export default function Projects() {
         </div>
         <ProjectStrip>
           {projects.map((card, i) => (
-            <li key={card.slug} className="w-card-w shrink-0 snap-start pb-6">
+            <li key={card.slug} className="w-card-w shrink-0 pb-6">
               <ProjectCard card={card} mirror={i % 2 === 1} />
             </li>
           ))}
