@@ -22,8 +22,7 @@ type Shape = { w: number; h: number; cells: Cell[]; sprite: HTMLCanvasElement | 
 type Bird = {
   x: number; y: number; vx: number; vy: number;
   shape: number; flip: 1 | -1; tilt: number;
-  lag: number; lane: number; phase: number;   // where in the stream it flies
-  dx: number; dy: number;                      // last direction of travel of its stream point
+  jx: number; jy: number; phase: number;      // small personal offset from its slot, and wobble
   born: number; leftAt: number;                // frame numbers; leftAt -1 while in the flock
 };
 
@@ -31,12 +30,16 @@ const SHADES = [118, 186, 238];   // dark, mid, light facet: more contrast than 
 const NOISE = 8;                  // +/- grey per grain, fixed (was +/-22 redrawn every frame)
 const FORM = 30;                  // frames to form from grains (0.5s)
 const DISSOLVE = 60;              // frames to dissolve when leaving (1s)
-const SPAWN_EVERY_PX = 26;
-const MAX_FLOCK = 160;            // past this, the oldest bird leaves to make room
+const SPAWN_EVERY_PX = 48;
+const MAX_FLOCK = 60;             // past this, the oldest bird leaves to make room
 const IDLE_MS = 1500;             // rest this long and the flock starts to leave...
 const PEEL_MS = 2500;             // ...and is gone this much later
-const HISTORY = 64;               // frames of cursor positions the stream is laid along
-const LANES = [-54, -30, -12, 0, 12, 30, 54]; // stream offsets across the direction of travel
+// Formation: five streams trailing behind the cursor, filled middle first, a bird every ROW_GAP.
+const STREAMS = [0, -1, 1, -2, 2];
+const LANE_GAP = 46;              // px between streams
+const ROW_GAP = 42;               // px between birds in a stream (a crane is ~39px wide)
+const LEAD = 40;                  // px between the cursor and the first bird
+const SPACE = 34;                 // birds closer than this push apart
 
 /** Fired on window with the flock size (detail: number) whenever it changes. */
 export const FLOCK_EVENT = "crane-trail:flock";
@@ -112,9 +115,9 @@ export default function GrainCraneTrail({ className = "" }: { className?: string
     let birds: Bird[] = [];
     let frameNo = 0;
     let curX = -1e4, curY = -1e4, lastX = -1e4, lastY = -1e4;
+    let dirX = 1, dirY = 0;         // smoothed direction the cursor travels; the flock trails opposite
     let lastMove = 0, peelEvery = 0, nextPeel = 0;
     let reported = -1;
-    const hist: { x: number; y: number }[] = [];
     const buckets: number[][] = [];
 
     const resize = () => {
@@ -152,9 +155,8 @@ export default function GrainCraneTrail({ className = "" }: { className?: string
       birds.push({
         x, y, vx: (Math.random() - 0.5) * 2, vy: (Math.random() - 0.5) * 2,
         shape: Math.floor(Math.random() * shapes.length), flip: Math.random() < 0.5 ? -1 : 1, tilt: 0,
-        lag: 3 + Math.floor(Math.random() * 40),
-        lane: LANES[Math.floor(Math.random() * LANES.length)] + (Math.random() - 0.5) * 10,
-        phase: Math.random() * Math.PI * 2, dx: 1, dy: 0,
+        jx: (Math.random() - 0.5) * 30, jy: (Math.random() - 0.5) * 30,
+        phase: Math.random() * Math.PI * 2,
         born: frameNo, leftAt: -1,
       });
     };
@@ -181,9 +183,6 @@ export default function GrainCraneTrail({ className = "" }: { className?: string
       frameNo++;
       const now = performance.now();
 
-      hist.push({ x: curX, y: curY });
-      if (hist.length > HISTORY) hist.shift();
-
       // Resting pointer: birds leave one at a time, the whole flock within PEEL_MS.
       const flockNow = birds.filter((b) => b.leftAt < 0);
       if (flockNow.length && now - lastMove > IDLE_MS) {
@@ -196,21 +195,23 @@ export default function GrainCraneTrail({ className = "" }: { className?: string
         }
       }
 
-      // Move: each bird chases a point on the cursor's recent path, offset into its lane.
+      // Move: every flock bird has a slot in the formation behind the cursor (oldest birds
+      // nearest the cursor) and eases toward it; the springy lag makes streams curve on turns.
+      let k = 0;
+      const px0 = -dirY, py0 = dirX; // across the direction of travel
       for (const b of birds) {
         if (b.leftAt >= 0) {
           b.vx *= 0.985; b.vy = b.vy * 0.985 - 0.02;
-        } else {
-          const i = Math.max(0, hist.length - 1 - b.lag);
-          const P = hist[i], Q = hist[Math.max(0, i - 6)];
-          const mx = P.x - Q.x, my = P.y - Q.y, m = Math.hypot(mx, my);
-          if (m > 0.5) { b.dx = mx / m; b.dy = my / m; }
-          const wob = frameNo * 0.03 + b.phase;
-          const tx = P.x - b.dy * b.lane + Math.sin(wob) * 9;
-          const ty = P.y + b.dx * b.lane + Math.cos(wob * 1.3) * 7;
-          b.vx = (b.vx + (tx - b.x) * 0.02) * 0.9;
-          b.vy = (b.vy + (ty - b.y) * 0.02) * 0.9;
+          continue;
         }
+        const lane = STREAMS[k % STREAMS.length], row = Math.floor(k / STREAMS.length);
+        k++;
+        const back = LEAD + row * ROW_GAP + Math.abs(lane) * ROW_GAP * 0.5; // a loose V
+        const wob = frameNo * 0.025 + b.phase;
+        const tx = curX - dirX * back + px0 * lane * LANE_GAP + b.jx + Math.sin(wob) * 9;
+        const ty = curY - dirY * back + py0 * lane * LANE_GAP + b.jy + Math.cos(wob * 1.3) * 8;
+        b.vx = (b.vx + (tx - b.x) * 0.018) * 0.88;
+        b.vy = (b.vy + (ty - b.y) * 0.018) * 0.88;
       }
       // Keep a little space between flock members.
       for (let i = 0; i < birds.length; i++) {
@@ -220,8 +221,8 @@ export default function GrainCraneTrail({ className = "" }: { className?: string
           const c = birds[j];
           if (c.leftAt >= 0) continue;
           const ex = c.x - a.x, ey = c.y - a.y, d = Math.hypot(ex, ey);
-          if (d > 0 && d < 26) {
-            const f = (1 - d / 26) * 0.35;
+          if (d > 0 && d < SPACE) {
+            const f = (1 - d / SPACE) * 0.5;
             a.vx -= (ex / d) * f; a.vy -= (ey / d) * f;
             c.vx += (ex / d) * f; c.vy += (ey / d) * f;
           }
@@ -237,7 +238,8 @@ export default function GrainCraneTrail({ className = "" }: { className?: string
         const sp = Math.hypot(b.vx, b.vy);
         if (sp > 14) { b.vx *= 14 / sp; b.vy *= 14 / sp; }
         b.x += b.vx; b.y += b.vy;
-        if (b.vx > 0.35) b.flip = 1; else if (b.vx < -0.35) b.flip = -1; // face where it flies
+        if (b.leftAt < 0) b.flip = dirX >= 0 ? 1 : -1; // the flock faces the way the cursor goes
+        else if (b.vx > 0.35) b.flip = 1; else if (b.vx < -0.35) b.flip = -1;
         const aim = b.flip * Math.atan2(b.vy, Math.abs(b.vx) + 0.6) * 0.6;
         b.tilt += (Math.max(-0.45, Math.min(0.45, aim)) - b.tilt) * 0.12;
 
@@ -266,7 +268,7 @@ export default function GrainCraneTrail({ className = "" }: { className?: string
       });
 
       report();
-      if (!birds.length) { looping = false; hist.length = 0; return; } // rest until the pointer moves
+      if (!birds.length) { looping = false; return; } // rest until the pointer moves
       raf = requestAnimationFrame(frame);
     };
 
@@ -278,9 +280,14 @@ export default function GrainCraneTrail({ className = "" }: { className?: string
 
     const move = (clientX: number, clientY: number) => {
       const r = canvas.getBoundingClientRect();
-      curX = clientX - r.left; curY = clientY - r.top;
+      const x = clientX - r.left, y = clientY - r.top;
+      const mx = x - curX, my = y - curY, m = Math.hypot(mx, my);
+      if (m > 2 && m < 400) { // smooth the heading so the formation turns, not snaps
+        dirX += (mx / m - dirX) * 0.15; dirY += (my / m - dirY) * 0.15;
+        const d = Math.hypot(dirX, dirY) || 1; dirX /= d; dirY /= d;
+      }
+      curX = x; curY = y;
       lastMove = performance.now(); peelEvery = 0;
-      if (!hist.length) for (let i = 0; i < HISTORY; i++) hist.push({ x: curX, y: curY });
       if (Math.hypot(curX - lastX, curY - lastY) > SPAWN_EVERY_PX) {
         lastX = curX; lastY = curY; spawn(curX, curY);
       }
