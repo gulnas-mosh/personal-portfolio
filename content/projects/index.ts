@@ -5,6 +5,7 @@ import { ohani, type Screen } from "./ohani";
 export type ProjectCard = {
   slug: string;
   title: string;
+  logo?: { src: string; width: number; height: number }; // shown in place of the title
   season: string;
   summary: string;
   href: string | null;       // null: not built yet, the card is not a link
@@ -15,6 +16,7 @@ export const projects: ProjectCard[] = [
   {
     slug: ohani.slug,
     title: ohani.title,
+    logo: ohani.logo,
     season: ohani.meta.season,
     summary: ohani.tagline,
     href: `/projects/${ohani.slug}`,

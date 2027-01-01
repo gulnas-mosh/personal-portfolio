@@ -77,6 +77,7 @@
   --card-gap: 72px;
   --cover-ratio: 1328 / 560;          /* 560px tall at 1440 */
   --text-card-title: 48px;
+  --card-logo: 36px;        /* wordmark height in place of the card title */
   --text-cover-title: min(150px, 10.4vw);   /* placeholder covers: the name on the grain */
   --cover-title-x: 40px;
   --cover-title-y: 28px;
@@ -107,6 +108,7 @@
     --cover-max-h: calc(var(--card-w) * 1.1);  /* don't let phone covers get taller than this */
     --cover-ratio: 4 / 3;
     --text-card-title: 36px;
+    --card-logo: 28px;
     --text-cover-title: 17vw;
     --cover-title-x: 16px;
     --cover-title-y: 12px;

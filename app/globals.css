@@ -43,6 +43,7 @@
   --spacing-card-w: var(--card-w);
   --spacing-cover-max-h: var(--cover-max-h);
   --spacing-cover-title-x: var(--cover-title-x);
+  --spacing-card-logo: var(--card-logo);
   --spacing-cover-title-y: var(--cover-title-y);
   --spacing-shot-lift: var(--shot-lift);
 
