@@ -3,9 +3,9 @@ import GrainCraneTrail from "@/components/background/GrainCraneTrail";
 import { CraneCount } from "@/components/background/CraneCount";
 import crane from "@/public/crane.png";
 
-const corner = "absolute z-50 font-mono text-label lowercase text-muted";
+const corner = "absolute z-50 font-body text-label lowercase text-muted";
 
-// Landing: flat --bg, the crane beside her name anchored lower left, mono labels in the corners.
+// Landing: flat --bg, the crane beside her name anchored lower left, small labels in the corners.
 export default function Home() {
   return (
     <main className="relative min-h-svh bg-bg">
@@ -27,7 +27,7 @@ export default function Home() {
         </div>
       </section>
 
-      <p className={`${corner} top-corner-top left-pad`}>portfolio / 2026</p>
+      <p className={`${corner} top-corner-top left-pad`}>portfolio / 2027</p>
       <CraneCount className={`${corner} top-corner-top right-pad`} />
       <p className={`${corner} bottom-corner-bottom left-pad`}>cs at northeastern</p>
       <p className={`${corner} bottom-corner-bottom right-pad`}>new york / boston</p>

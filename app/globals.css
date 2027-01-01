@@ -4,7 +4,7 @@
 /*
   Tailwind names for the tokens in styles/tokens.css. Tailwind's default colors and fonts
   are switched off, so only token names exist (bg-bg, bg-page, text-ink, text-body,
-  text-muted, text-faint, border-line, font-serif, font-body, font-mono, px-pad, gap-gutter).
+  text-muted, text-faint, border-line, font-serif, font-body, px-pad, gap-gutter).
 */
 @theme inline {
   --color-*: initial;
@@ -34,6 +34,22 @@
   --spacing-corner-top: var(--corner-top);
   --spacing-corner-bottom: var(--corner-bottom);
 
+  --spacing-section-top: var(--section-top);
+  --spacing-label-row-gap: var(--label-row-gap);
+  --spacing-label-row-after: var(--label-row-after);
+  --spacing-card-gap: var(--card-gap);
+  --spacing-index-top: var(--index-top);
+  --spacing-index-label-after: var(--index-label-after);
+  --spacing-card-w: var(--card-w);
+  --spacing-cover-max-h: var(--cover-max-h);
+  --spacing-cover-title-x: var(--cover-title-x);
+  --spacing-card-logo: var(--card-logo);
+  --spacing-cover-title-y: var(--cover-title-y);
+  --spacing-shot-lift: var(--shot-lift);
+
+  --shadow-shot: var(--shot-shadow);
+  --aspect-cover: var(--cover-ratio);
+
   --text-hero: var(--hero-name);
   --text-hero--line-height: var(--hero-name-leading);
   --text-hero--letter-spacing: var(--hero-name-tracking);
@@ -45,13 +61,20 @@
   --font-*: initial;
   --font-serif: var(--font-serif);
   --font-body: var(--font-body);
-  --font-mono: var(--font-mono);
 
   --text-nav: var(--text-nav);
   --text-nav--line-height: 1;
   --text-label: var(--text-label);
   --text-label--line-height: 1.4;
   --text-label--letter-spacing: var(--tracking-label);
+
+  --text-copy: var(--text-copy);
+  --text-copy--line-height: var(--leading-copy);
+  --text-card-title: var(--text-card-title);
+  --text-card-title--line-height: 1;
+  --text-cover-title: var(--text-cover-title);
+  --text-cover-title--line-height: 1;
+  --text-cover-title--letter-spacing: -0.02em;
 
   --ease-ui: var(--ease-ui);
 }
@@ -77,4 +100,10 @@
   grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
   column-gap: var(--grid-gap);
   padding-inline: var(--page-pad);
+}
+
+/* Horizontal project strip: scrollable, without a visible scrollbar. */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
 }
