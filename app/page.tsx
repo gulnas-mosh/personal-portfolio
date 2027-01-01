@@ -27,7 +27,7 @@ export default function Home() {
         </div>
       </section>
 
-      <p className={`${corner} top-corner-top left-pad`}>portfolio / 2026</p>
+      <p className={`${corner} top-corner-top left-pad`}>portfolio / 2027</p>
       <CraneCount className={`${corner} top-corner-top right-pad`} />
       <p className={`${corner} bottom-corner-bottom left-pad`}>cs at northeastern</p>
       <p className={`${corner} bottom-corner-bottom right-pad`}>new york / boston</p>

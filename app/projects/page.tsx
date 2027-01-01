@@ -25,7 +25,7 @@ export default function Projects() {
           ))}
         </ProjectStrip>
       </main>
-      <Footer left="gulnas moshkovich, 2026" />
+      <Footer left="gulnas moshkovich, 2027" />
     </div>
   );
 }
