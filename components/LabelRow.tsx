@@ -1,4 +1,4 @@
-/** Mono label row at the top of a section: left label, right tag, hairline under. */
+/** Label row at the top of a section: left label, right tag, hairline under. */
 export function LabelRow({
   left,
   right,
@@ -10,7 +10,7 @@ export function LabelRow({
 }) {
   return (
     <div
-      className={`flex items-baseline justify-between border-b border-line pb-label-row-gap font-mono text-label lowercase text-muted ${
+      className={`flex items-baseline justify-between border-b border-line pb-label-row-gap font-body text-label lowercase text-muted ${
         tight ? "mb-index-label-after" : "mb-label-row-after"
       }`}
     >

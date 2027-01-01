@@ -14,15 +14,6 @@ export const instrumentSerif = localFont({
   display: "swap",
 });
 
-/** Labels, counts, season, meta. Not used above the fold on the landing page. */
-export const jetBrainsMono = localFont({
-  src: "./fonts/JetBrainsMono-Regular.woff2",
-  weight: "400",
-  variable: "--font-jetbrains-mono",
-  display: "swap",
-  preload: false,
-});
-
 /**
  * Stand-in for Optima where it is not installed. Used only through the body font
  * stack (Optima first), so Apple devices never download it. Regular weight only.

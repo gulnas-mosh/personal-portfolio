@@ -27,14 +27,13 @@
   /* Lines */
   --line: rgba(238, 238, 234, 0.18);
 
-  /* Type. The --font-instrument-serif / --font-jetbrains-mono / --font-marcellus
+  /* Type. The --font-instrument-serif / --font-marcellus
      variables come from next/font (app/fonts.ts). */
   --font-serif: var(--font-instrument-serif), "Times New Roman", serif;   /* headings, name, titles */
-  --font-body: Optima, "Optima Nova", var(--font-marcellus), serif;       /* Marcellus only where Optima is missing */
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;       /* labels, counts, meta */
+  --font-body: Optima, "Optima Nova", var(--font-marcellus), serif;       /* body and labels; Marcellus only where Optima is missing */
 
   --text-nav: 15px;
-  --text-label: 13px;       /* mono labels: lowercase, 0.02em tracking */
+  --text-label: 13px;       /* labels: Optima, lowercase, 0.02em tracking */
   --tracking-label: 0.02em;
 
   /* Layout */
@@ -55,7 +54,7 @@
   --hero-inset-x: min(96px, 6.67vw);   /* hero group anchored lower left: 96px in at 1440 */
   --hero-inset-bottom: 16.67svh;       /* ...and 150px above the bottom of a 900px window */
 
-  /* Landing corner labels (mono): top row level with the nav, bottom row 40px up */
+  /* Landing corner labels: top row level with the nav, bottom row 40px up */
   --corner-top: var(--nav-top);
   --corner-bottom: 40px;
 

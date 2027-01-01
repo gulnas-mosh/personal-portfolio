@@ -4,7 +4,7 @@
 /*
   Tailwind names for the tokens in styles/tokens.css. Tailwind's default colors and fonts
   are switched off, so only token names exist (bg-bg, bg-page, text-ink, text-body,
-  text-muted, text-faint, border-line, font-serif, font-body, font-mono, px-pad, gap-gutter).
+  text-muted, text-faint, border-line, font-serif, font-body, px-pad, gap-gutter).
 */
 @theme inline {
   --color-*: initial;
@@ -61,7 +61,6 @@
   --font-*: initial;
   --font-serif: var(--font-serif);
   --font-body: var(--font-body);
-  --font-mono: var(--font-mono);
 
   --text-nav: var(--text-nav);
   --text-nav--line-height: 1;
