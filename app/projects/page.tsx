@@ -7,8 +7,6 @@ import { ProjectStrip } from "@/components/projects/ProjectStrip";
 
 export const metadata: Metadata = { title: "Projects · Gulnas Moshkovich" };
 
-const count = String(projects.length).padStart(2, "0");
-
 // Projects index: exactly one screen tall, projects side by side in a freely scrolling horizontal strip.
 // Each card fills the strip's height, so a whole project is always in view.
 export default function Projects() {
@@ -17,7 +15,7 @@ export default function Projects() {
       <main className="flex min-h-0 flex-1 flex-col pt-nav-clear">
         <div className="px-pad pt-index-top">
           <h1 className="sr-only">Projects</h1>
-          <LabelRow left="projects" right={count} tight />
+          <LabelRow left="projects" tight />
         </div>
         <ProjectStrip>
           {projects.map((card, i) => (
@@ -27,7 +25,7 @@ export default function Projects() {
           ))}
         </ProjectStrip>
       </main>
-      <Footer left="gulnas moshkovich, 2026" right={`${count} projects`} />
+      <Footer left="gulnas moshkovich, 2026" />
     </div>
   );
 }
