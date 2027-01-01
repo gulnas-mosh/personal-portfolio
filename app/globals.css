@@ -18,6 +18,7 @@
   --color-faint: var(--ink-faint);
   --color-bright: var(--ink-bright);
   --color-line: var(--line);
+  --color-nav-bar: var(--nav-bar);
   --color-transparent: transparent;
 
   --spacing-pad: var(--page-pad);
@@ -25,6 +26,17 @@
   --spacing-nav-clear: var(--nav-clear);
   --spacing-nav-top: var(--nav-top);
   --spacing-nav-gap: var(--nav-gap);
+  --spacing-hero-crane: var(--hero-crane);
+  --spacing-hero-pull: var(--hero-name-pull);
+  --spacing-hero-lift: var(--hero-name-lift);
+  --spacing-hero-x: var(--hero-inset-x);
+  --spacing-hero-bottom: var(--hero-inset-bottom);
+  --spacing-corner-top: var(--corner-top);
+  --spacing-corner-bottom: var(--corner-bottom);
+
+  --text-hero: var(--hero-name);
+  --text-hero--line-height: var(--hero-name-leading);
+  --text-hero--letter-spacing: var(--hero-name-tracking);
 }
 
 /* Same names as the tokens: registered for Tailwind only ("reference"), so Tailwind

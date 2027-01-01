@@ -1,0 +1,288 @@
+{
+  "fps": 24,
+  "coordinate_system": "three.js (Y up); positions are world-space, already transformed",
+  "frames_layout": "Float32 [frame][vertex][xyz], little-endian; indices Uint16 triangles",
+  "meshes": {
+    "paper": {
+      "first_frame": 1,
+      "last_frame": 99,
+      "vertices": 33,
+      "frame_count": 99,
+      "frames": "paper_frames.f32",
+      "indices": "paper_indices.u16"
+    },
+    "crane": {
+      "first_frame": 100,
+      "last_frame": 214,
+      "vertices": 144,
+      "frame_count": 115,
+      "frames": "crane_frames.f32",
+      "indices": "crane_indices.u16"
+    }
+  },
+  "swap_at_frame": 100,
+  "segments": [
+    {
+      "name": "flat sheet",
+      "start": 1,
+      "end": 8
+    },
+    {
+      "name": "flip up + lift",
+      "start": 8,
+      "end": 22
+    },
+    {
+      "name": "spin to diamond",
+      "start": 22,
+      "end": 32
+    },
+    {
+      "name": "collapse to base",
+      "start": 34,
+      "end": 54
+    },
+    {
+      "name": "front petal fold",
+      "start": 57,
+      "end": 71
+    },
+    {
+      "name": "flip over",
+      "start": 73,
+      "end": 83
+    },
+    {
+      "name": "back petal fold",
+      "start": 85,
+      "end": 99
+    },
+    {
+      "name": "front kite folds",
+      "start": 100,
+      "end": 110
+    },
+    {
+      "name": "flip",
+      "start": 111,
+      "end": 119
+    },
+    {
+      "name": "back kite folds",
+      "start": 120,
+      "end": 130
+    },
+    {
+      "name": "neck + tail reverse folds",
+      "start": 132,
+      "end": 148
+    },
+    {
+      "name": "head + beak fold",
+      "start": 149,
+      "end": 157
+    },
+    {
+      "name": "wings open",
+      "start": 158,
+      "end": 174
+    },
+    {
+      "name": "turn to show wings",
+      "start": 175,
+      "end": 187
+    },
+    {
+      "name": "flap x2",
+      "start": 188,
+      "end": 208
+    },
+    {
+      "name": "settle",
+      "start": 209,
+      "end": 214
+    }
+  ],
+  "palettes": {
+    "dark_mode": {
+      "paper": "#F6F6F6",
+      "background": "#2A2A2A"
+    },
+    "light_mode": {
+      "paper": "#555555",
+      "background": "#F4F2EE"
+    }
+  },
+  "paper_material": {
+    "albedo_dark_mode": "#F6F6F6",
+    "albedo_light_mode": "#555555",
+    "roughness": 0.78,
+    "translucency": 0.18,
+    "flat_shading": true,
+    "double_sided": true,
+    "texture": null,
+    "shell_thickness": {
+      "sheet_stage": {
+        "frames_1_to_68": 0.0016,
+        "eased_to_frames_72_to_99": 0.0006
+      },
+      "crane_stage": {
+        "frame_100": 0.0006,
+        "eased_to_frames_112_to_214": 0.0016
+      },
+      "why": "Layers in the folded sheet get as close as 0.0007; the shell is kept thinner than the tightest gap at every frame."
+    },
+    "note_layers": "Every layer in the crane sits at the same spacing (no steps anywhere, so no stray lines along folds). Neck and tail tips stack on the front sheet side; the head stacks on the neck; the front wing hops up over that stack in ~2 frames (157-159)."
+  },
+  "reference_camera": {
+    "fov_vertical_deg": 22.9,
+    "position": [
+      0,
+      2.4,
+      9.5
+    ],
+    "look_at": [
+      0,
+      1.7,
+      1.0
+    ],
+    "note": "Blender framing; the site can reframe freely, e.g. larger at the start"
+  },
+  "end_pose": "crane at rest, centred, wings open; the page animates its container to the landing spot",
+  "duration_seconds": 8.9,
+  "lighting_reference": {
+    "note": "Cycles reference look. Coordinates are three.js axes (x, y-up, z). Intensities are relative to the key light.",
+    "look_at": [
+      0.0,
+      1.7,
+      1.0
+    ],
+    "key": {
+      "pos": [
+        -3.6,
+        5.2,
+        6.5
+      ],
+      "relative": 1.0,
+      "size": 5.5
+    },
+    "fill": {
+      "pos": [
+        4.2,
+        2.4,
+        6.0
+      ],
+      "relative": 0.103,
+      "size": 6.0
+    },
+    "rim": {
+      "pos": [
+        1.2,
+        5.5,
+        -2.5
+      ],
+      "relative": 0.208,
+      "size": 3.5
+    },
+    "ambient_relative": 0.21,
+    "target_brightness_sRGB_0_255": {
+      "brightest_lit_faces": "about 240-246",
+      "median": "about 175-185",
+      "deepest_creases": "about 100",
+      "no_clipping": true
+    },
+    "needs_in_web": [
+      "soft shadows",
+      "ambient occlusion in creases (e.g. N8AO)",
+      "flat shading",
+      "light translucency on thin layers is optional"
+    ],
+    "reference_frames": [
+      "f054_base.png",
+      "f066_front_petal.png",
+      "f071_petal_done.png",
+      "f099_bird_base.png",
+      "f130_skinny_kite.png",
+      "f160_wings_start.png",
+      "f214_final_crane.png",
+      "f214_head_closeup.png"
+    ]
+  },
+  "creases": {
+    "what": "Thin darker lines where the paper has been folded. Each crease fades in when its fold forms and stays for the rest of the animation, even after the paper is opened flat again.",
+    "files": {
+      "paper": {
+        "corner_vertices": "paper_corner_vertices.u16",
+        "corner_data": "paper_corner_creases.f32",
+        "corner_end": "paper_corner_crease_end.f32"
+      },
+      "crane": {
+        "corner_vertices": "crane_corner_vertices.u16",
+        "corner_data": "crane_corner_creases.f32",
+        "corner_end": "crane_corner_crease_end.f32"
+      }
+    },
+    "layout": "One entry per triangle corner (3 per triangle, triangle i = corners 3i..3i+2). corner_vertices = index into that mesh's per-frame vertex positions. corner_data = 6 floats: d0,d1,d2 = distance (world units) from this corner to each of the triangle's 3 edges, then t0,t1,t2 = global frame at which that edge becomes a crease (9999 = never, negative = already creased when the mesh appears). corner_end = 3 floats per corner (e0,e1,e2): the global frame at which that edge's line starts fading out (9999 = never).",
+    "use": "Draw non-indexed flat-shaded triangles; interpolate d0..d2 across the triangle. For each edge i: strength=clamp((frame - t_i)/ramp,0,1) * (1 - clamp((frame - e_i)/ramp,0,1)); mask=1-smoothstep(half_width-2*soft, half_width, d_i); line=max over i of mask*strength; color=mix(paper, paper*darken, line).",
+    "params": {
+      "half_width": 0.0065,
+      "soft": 0.0018,
+      "ramp_frames": 5,
+      "darken": 0.8
+    },
+    "frame_axis": "global frame number: paper mesh frames 1-99, crane mesh frames 100-214",
+    "note": "Only edges that fold nearly flat (>100 degrees) are creases. Four helper edges that only bend smoothly were removed. The waist line is not drawn in the skinny-kite stage (it fades out over frames 92-97 and reappears when the wings open and hinge there, ~frame 162)."
+  },
+  "checks": {
+    "piercing": {
+      "sheet_frames_checked": 99,
+      "crane_frames_checked": 115,
+      "frames_with_piercing": 0,
+      "in_between_moments_checked": "quarter-frame steps across the crane stage; 0 found"
+    },
+    "layer_gaps": {
+      "tightest_sheet_gap": 0.00073,
+      "tightest_crane_gap": 0.00245,
+      "rule": "gap is larger than the paper shell at every frame"
+    },
+    "hinges": {
+      "checked": 52,
+      "median_opening": 0.0025,
+      "open_more_than_0.01": 14,
+      "largest_opening": 0.023,
+      "where": "wing shoulders and the neck/tail bends (visual only, not piercing)"
+    }
+  },
+  "landing_pose": {
+    "description": "Chosen by eye with the angle picker: turn -3.5 deg, tilt -2.0 deg, roll -0.5 deg, 35 mm lens. Neck and tail fold line sits 0.05 above the original (tail about 1.7x and neck about 1.2x the body height, like the orange reference).",
+    "turn_window_frames": [
+      175,
+      187
+    ],
+    "final_yaw_degrees_from_face_on": -3.5,
+    "pitch_degrees": -2.0,
+    "roll_degrees": -0.5,
+    "wing_settle_angle_degrees": 88,
+    "camera_final": {
+      "lens_mm": 35,
+      "location": [
+        0.0,
+        -4.78,
+        2.12
+      ],
+      "look_at": [
+        0.0,
+        -1.0,
+        1.7
+      ],
+      "sensor_width_mm": 36,
+      "lens_change_window_frames": [
+        173,
+        187
+      ]
+    },
+    "leg_fold_line_moved_up": 0.05,
+    "head_fold_line_moved_up": 0.029,
+    "note": "Orientation baked into crane_frames.f32. Frames 100-131 identical to the approved version."
+  }
+}
